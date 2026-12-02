@@ -1,0 +1,214 @@
+
+{% extends "base.html" %}
+
+{% block title %}Categories | Coupons Hub{% endblock %}
+
+{% block styles %}
+<style>
+
+/* PAGE HEADER */
+.categories-header {
+    background: linear-gradient(135deg, #302064, #7655ed);
+    padding: 38px;
+    border-radius: 18px;
+    margin-bottom: 35px;
+}
+
+.categories-header h1 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.categories-header p {
+    color: #e9e3ff;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* CATEGORY GRID */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+    margin-bottom: 40px;
+}
+
+/* CATEGORY CARD */
+.category-card {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 16px;
+    border: 1px solid #eee9ff;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(104,71,232,0.13);
+    border-color: #d6caff;
+}
+
+/* CATEGORY ICON */
+.category-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #eee9ff, #ddd3ff);
+    color: #6847e8;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 18px;
+}
+
+/* CATEGORY NAME */
+.category-card h2 {
+    color: #302064;
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+/* CATEGORY BUTTON */
+.category-btn {
+    display: inline-block;
+    background: #6847e8;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.category-btn:hover {
+    background: #4930ad;
+    transform: translateY(-2px);
+}
+
+/* EMPTY STATE */
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 20px;
+    background: white;
+    border: 1px dashed #c9bdf5;
+    border-radius: 15px;
+}
+
+.empty-state h2 {
+    color: #302064;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #888;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .categories-header {
+        padding: 28px 20px;
+    }
+
+    .categories-header h1 {
+        font-size: 25px;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="categories-header">
+
+    <h1>📂 Explore Categories</h1>
+
+    <p>
+        Discover exciting offers across different shopping categories.
+        Find the right deals and save more with Coupons Hub.
+    </p>
+
+</div>
+
+
+<!-- CATEGORY CARDS -->
+<div class="category-grid">
+
+    {% for category in categories %}
+
+    <div class="category-card">
+
+        <div class="category-icon">
+
+            {% if category["category_name"] == "Fashion" %}
+                👗
+
+            {% elif category["category_name"] == "Electronics" %}
+                💻
+
+            {% elif category["category_name"] == "Food" %}
+                🍔
+
+            {% elif category["category_name"] == "Travel" %}
+                ✈️
+
+            {% elif category["category_name"] == "Beauty" %}
+                💄
+
+            {% elif category["category_name"] == "Shopping" %}
+                🛍️
+
+            {% else %}
+                🎟️
+
+            {% endif %}
+
+        </div>
+
+        <h2>{{ category["category_name"] }}</h2>
+
+        <a
+            href="/coupons"
+            class="category-btn">
+
+            View Coupons →
+
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <h2>📂 No Categories Available</h2>
+
+        <p>
+            Categories will appear here when you add coupons.
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

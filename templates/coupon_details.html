@@ -1,0 +1,439 @@
+
+{% extends "base.html" %}
+
+{% block title %}Coupon Details | Coupons Hub{% endblock %}
+
+{% block styles %}
+<style>
+
+/* PAGE HEADER */
+.details-header {
+    background: linear-gradient(135deg, #302064, #7655ed);
+    padding: 35px;
+    border-radius: 18px;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.details-header h1 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.details-header p {
+    color: #e9e3ff;
+}
+
+/* MAIN CARD */
+.details-container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.06);
+    border: 1px solid #eee9ff;
+}
+
+.coupon-title {
+    color: #302064;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+/* DISCOUNT */
+.discount-box {
+    background: linear-gradient(135deg, #eee9ff, #f8f5ff);
+    padding: 25px;
+    border-radius: 14px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.discount-box span {
+    display: block;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.discount-box h2 {
+    color: #6847e8;
+    font-size: 35px;
+}
+
+/* COUPON INFORMATION */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.info-item {
+    background: #faf9ff;
+    padding: 17px;
+    border-radius: 10px;
+    border: 1px solid #eee9ff;
+}
+
+.info-item label {
+    display: block;
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.info-item p {
+    color: #302064;
+    font-weight: 600;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* COUPON CODE */
+.code-section {
+    background: #f7f5ff;
+    padding: 22px;
+    border: 1px dashed #a995ef;
+    border-radius: 13px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.code-section h3 {
+    color: #302064;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.coupon-code {
+    display: inline-block;
+    color: #6847e8;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 12px 20px;
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* DESCRIPTION */
+.description-box {
+    padding: 20px;
+    background: #faf9ff;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.description-box h3 {
+    color: #302064;
+    margin-bottom: 10px;
+}
+
+.description-box p {
+    color: #666;
+    line-height: 1.7;
+}
+
+/* STATUS */
+.status-section {
+    margin-bottom: 25px;
+}
+
+.verified {
+    background: #e6f8ee;
+    color: #16834b;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.unverified {
+    background: #fff3df;
+    color: #b87916;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ACTION BUTTONS */
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 25px;
+    border-top: 1px solid #eee9ff;
+}
+
+.action-buttons a,
+.action-buttons button {
+    display: inline-block;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    text-decoration: none;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.copy-btn {
+    background: #6847e8;
+    color: white;
+}
+
+.copy-btn:hover {
+    background: #4930ad;
+}
+
+.edit-btn {
+    background: #eee9ff;
+    color: #6847e8;
+}
+
+.edit-btn:hover {
+    background: #ded5ff;
+}
+
+.store-btn {
+    background: #e6f8ee;
+    color: #16834b;
+}
+
+.store-btn:hover {
+    background: #d2f2df;
+}
+
+.delete-btn {
+    background: #fff0f0;
+    color: #d33;
+}
+
+.delete-btn:hover {
+    background: #ffe0e0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .details-header {
+        padding: 27px 20px;
+    }
+
+    .details-header h1 {
+        font-size: 25px;
+    }
+
+    .details-container {
+        padding: 22px 18px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .action-buttons a,
+    .action-buttons button,
+    .action-buttons form {
+        width: 100%;
+    }
+
+    .action-buttons form button {
+        width: 100%;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="details-header">
+
+    <h1>🎟️ Coupon Details</h1>
+
+    <p>Explore coupon information and enjoy your savings.</p>
+
+</div>
+
+
+<!-- MAIN COUPON DETAILS -->
+<div class="details-container">
+
+    <h2 class="coupon-title">
+        {{ coupon["title"] }}
+    </h2>
+
+
+    <!-- DISCOUNT HIGHLIGHT -->
+    <div class="discount-box">
+
+        <span>Special Discount</span>
+
+        <h2>{{ coupon["discount"] }}</h2>
+
+    </div>
+
+
+    <!-- COUPON CODE -->
+    <div class="code-section">
+
+        <h3>🎫 Your Coupon Code</h3>
+
+        <div class="coupon-code" id="couponCode">
+            {{ coupon["coupon_code"] }}
+        </div>
+
+        <br>
+
+        <button
+            class="copy-btn"
+            type="button"
+            onclick="copyCoupon()">
+
+            📋 Copy Coupon Code
+
+        </button>
+
+    </div>
+
+
+    <!-- COUPON INFORMATION -->
+    <h3 class="form-section-title">
+        📌 Coupon Information
+    </h3>
+
+    <div class="info-grid">
+
+        <div class="info-item">
+            <label>Store Name</label>
+            <p>{{ coupon["store_name"] }}</p>
+        </div>
+
+        <div class="info-item">
+            <label>Category</label>
+            <p>{{ coupon["category"] }}</p>
+        </div>
+
+        <div class="info-item">
+            <label>Expiry Date</label>
+            <p>{{ coupon["expiry_date"] }}</p>
+        </div>
+
+        <div class="info-item">
+            <label>Copy Count</label>
+            <p>{{ coupon["copy_count"] }}</p>
+        </div>
+
+        <div class="info-item">
+            <label>Usage Count</label>
+            <p>{{ coupon["usage_count"] }}</p>
+        </div>
+
+        <div class="info-item">
+            <label>Verification Status</label>
+
+            <p>
+                {% if coupon["is_verified"] == 1 %}
+                    <span class="verified">✓ Verified</span>
+                {% else %}
+                    <span class="unverified">Not Verified</span>
+                {% endif %}
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- DESCRIPTION -->
+    <div class="description-box">
+
+        <h3>📝 Description</h3>
+
+        <p>{{ coupon["description"] }}</p>
+
+    </div>
+
+
+    <!-- ACTION BUTTONS -->
+    <div class="action-buttons">
+
+        <a
+            href="/coupons/update/{{ coupon['coupon_id'] }}"
+            class="edit-btn">
+
+            ✏️ Update Coupon
+
+        </a>
+
+        <a
+            href="{{ coupon['store_url'] }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="store-btn">
+
+            🏪 Visit Store
+
+        </a>
+
+        <form
+            action="/coupons/delete/{{ coupon['coupon_id'] }}"
+            method="post"
+            onsubmit="return confirm('Are you sure you want to delete this coupon?')">
+
+            <button class="delete-btn" type="submit">
+                🗑️ Delete Coupon
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- COPY COUPON JAVASCRIPT -->
+<script>
+
+async function copyCoupon() {
+
+    const code = document.getElementById("couponCode").innerText.trim();
+
+    try {
+
+        await navigator.clipboard.writeText(code);
+
+        // Update copy count in database
+        const form = document.createElement("form");
+
+        form.method = "POST";
+        form.action = "/coupons/copy/{{ coupon['coupon_id'] }}";
+
+        document.body.appendChild(form);
+
+        form.submit();
+
+    } catch (error) {
+
+        alert("Unable to copy coupon code. Please try again.");
+
+    }
+
+}
+
+</script>
+
+{% endblock %}

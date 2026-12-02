@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Coupons Hub{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6847e8;
+            --dark: #392477;
+            --light: #f5f3ff;
+            --text: #292642;
+            --muted: #77748d;
+            --white: #ffffff;
+            --danger: #dc3545;
+            --success: #198754;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f7f7fc;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            background: linear-gradient(110deg, #302064, #6847e8);
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            box-shadow: 0 5px 20px rgba(50, 32, 100, 0.18);
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #ffd76a;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul a {
+            color: rgba(255,255,255,0.88);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 13px;
+            border-radius: 9px;
+            transition: 0.3s;
+        }
+
+        nav ul a:hover {
+            background: rgba(255,255,255,0.16);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        nav ul a.active {
+            background: white;
+            color: var(--primary);
+        }
+
+        nav ul a.add-link {
+            background: #ffd76a;
+            color: #392477;
+        }
+
+        nav ul a.add-link:hover {
+            background: #ffe49a;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+            min-height: 68vh;
+        }
+
+        h1, h2, h3 {
+            color: var(--dark);
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: var(--muted);
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-block;
+            padding: 11px 20px;
+            background: linear-gradient(120deg, #8064f5, #5b3bc9);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(104,71,232,0.25);
+        }
+
+        .delete-btn {
+            background: var(--danger);
+        }
+
+        .edit-btn {
+            background: var(--success);
+        }
+
+        /* CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 23px;
+            margin: 28px 0;
+        }
+
+        .card, .coupon-card {
+            background: white;
+            padding: 24px;
+            border-radius: 15px;
+            border: 1px solid #eeecf7;
+            box-shadow: 0 5px 20px rgba(45, 35, 90, 0.06);
+            transition: 0.3s;
+        }
+
+        .card:hover, .coupon-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(45, 35, 90, 0.12);
+        }
+
+        .card p, .coupon-card p {
+            margin-top: 10px;
+        }
+
+        .coupon-card h3 {
+            color: var(--primary);
+        }
+
+        .verified {
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .unverified {
+            color: #d97706;
+            font-weight: 700;
+        }
+
+        /* FORMS */
+
+        form {
+            margin: 15px 0;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            margin: 8px 0 16px;
+            border: 1px solid #e2dfed;
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            background: white;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(104,71,232,0.10);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--dark);
+        }
+
+        /* SEARCH */
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .search-form input {
+            flex: 1;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(45,35,90,0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #eeeef4;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background: #eeeaff;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        tr:hover td {
+            background: #faf9ff;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            background: white;
+            text-align: center;
+            padding: 45px 20px;
+            border-radius: 15px;
+            border: 1px dashed #d8d1f3;
+            margin-top: 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            background: #302064;
+            color: white;
+            padding: 25px 15px;
+            margin-top: 55px;
+        }
+
+        footer p {
+            color: rgba(255,255,255,0.8);
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 768px) {
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 5px;
+            }
+
+            .container {
+                width: 92%;
+                margin: 25px auto;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+        }
+
+        @media(max-width: 550px) {
+            nav ul {
+                gap: 3px;
+            }
+
+            nav ul a {
+                padding: 7px 9px;
+                font-size: 12px;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .card, .coupon-card {
+                padding: 18px;
+            }
+        }
+
+    </style>
+
+    {% block styles %}
+    {% endblock %}
+
+</head>
+
+<body>
+
+    <nav>
+        <a href="/" class="logo">Coupons<span>Hub.</span></a>
+
+        <ul>
+            <li>
+                <a href="/" class="{% if request.url.path == '/' %}active{% endif %}">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="/coupons" class="{% if request.url.path == '/coupons' %}active{% endif %}">
+                    Coupons
+                </a>
+            </li>
+
+            <li>
+                <a href="/coupons/add" class="add-link">
+                    + Add Coupon
+                </a>
+            </li>
+
+            <li>
+                <a href="/stores" class="{% if request.url.path == '/stores' %}active{% endif %}">
+                    Stores
+                </a>
+            </li>
+
+            <li>
+                <a href="/categories" class="{% if request.url.path == '/categories' %}active{% endif %}">
+                    Categories
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin" class="{% if request.url.path == '/admin' %}active{% endif %}">
+                    Admin
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+    <footer>
+        <p>© 2026 Coupons Hub. All Rights Reserved.</p>
+        <p style="margin-top: 5px;">Discover deals. Save more. Shop smarter. ✨</p>
+    </footer>
+
+    {% block scripts %}
+    {% endblock %}
+
+</body>
+</html>

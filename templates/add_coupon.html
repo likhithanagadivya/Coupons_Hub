@@ -1,0 +1,357 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Coupon | Coupons Hub{% endblock %}
+
+{% block styles %}
+<style>
+
+/* PAGE HEADER */
+.form-header {
+    background: linear-gradient(135deg, #302064, #7655ed);
+    padding: 35px;
+    border-radius: 18px;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.form-header h1 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.form-header p {
+    color: #e9e3ff;
+    font-size: 15px;
+}
+
+/* FORM CARD */
+.form-container {
+    max-width: 850px;
+    margin: 0 auto 40px;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.06);
+    border: 1px solid #eee9ff;
+}
+
+.form-section-title {
+    color: #302064;
+    font-size: 19px;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee9ff;
+}
+
+/* TWO COLUMN FORM */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: #444;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #ddd5ff;
+    border-radius: 9px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    background: #fff;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #6847e8;
+    box-shadow: 0 0 0 3px rgba(104,71,232,0.10);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #aaa;
+}
+
+/* HELPER TEXT */
+.helper-text {
+    color: #999;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* BUTTONS */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #eee9ff;
+}
+
+.submit-btn {
+    background: #6847e8;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #4930ad;
+    transform: translateY(-2px);
+}
+
+.cancel-btn {
+    background: #f1eff8;
+    color: #555;
+    padding: 13px 25px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.cancel-btn:hover {
+    background: #e5e1f2;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .form-header {
+        padding: 27px 20px;
+    }
+
+    .form-header h1 {
+        font-size: 25px;
+    }
+
+    .form-container {
+        padding: 22px 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width {
+        grid-column: auto;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .submit-btn,
+    .cancel-btn {
+        text-align: center;
+        width: 100%;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="form-header">
+
+    <h1>➕ Add New Coupon</h1>
+
+    <p>
+        Create a new coupon and share exciting discounts
+        with customers on Coupons Hub.
+    </p>
+
+</div>
+
+
+<!-- COUPON FORM -->
+<div class="form-container">
+
+    <form action="/coupons/add" method="post">
+
+        <h2 class="form-section-title">
+            🎟️ Coupon Information
+        </h2>
+
+        <div class="form-grid">
+
+            <!-- COUPON TITLE -->
+            <div class="form-group">
+                <label>Coupon Title *</label>
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Enter coupon title"
+                    required
+                >
+            </div>
+
+
+            <!-- STORE NAME -->
+            <div class="form-group">
+                <label>Store Name *</label>
+
+                <input
+                    type="text"
+                    name="store_name"
+                    placeholder="Enter store name"
+                    required
+                >
+            </div>
+
+
+            <!-- CATEGORY -->
+            <div class="form-group">
+                <label>Category *</label>
+
+                <select name="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Beauty">Beauty</option>
+                    <option value="Shopping">Shopping</option>
+                </select>
+            </div>
+
+
+            <!-- COUPON CODE -->
+            <div class="form-group">
+                <label>Coupon Code *</label>
+
+                <input
+                    type="text"
+                    name="coupon_code"
+                    placeholder="Example: SAVE20"
+                    required
+                >
+
+                <span class="helper-text">
+                    Enter the discount code customers can use.
+                </span>
+            </div>
+
+
+            <!-- DISCOUNT -->
+            <div class="form-group">
+                <label>Discount *</label>
+
+                <input
+                    type="text"
+                    name="discount"
+                    placeholder="Example: 20% OFF"
+                    required
+                >
+            </div>
+
+
+            <!-- EXPIRY DATE -->
+            <div class="form-group">
+                <label>Expiry Date *</label>
+
+                <input
+                    type="date"
+                    name="expiry_date"
+                    required
+                >
+            </div>
+
+
+            <!-- DESCRIPTION -->
+            <div class="form-group full-width">
+                <label>Coupon Description *</label>
+
+                <textarea
+                    name="description"
+                    rows="4"
+                    placeholder="Describe the coupon and its benefits..."
+                    required
+                ></textarea>
+            </div>
+
+
+            <!-- STORE URL -->
+            <div class="form-group full-width">
+                <label>Store Website URL *</label>
+
+                <input
+                    type="url"
+                    name="store_url"
+                    placeholder="https://example.com"
+                    required
+                >
+
+                <span class="helper-text">
+                    Enter the official store website.
+                </span>
+            </div>
+
+
+            <!-- VERIFICATION STATUS -->
+            <div class="form-group">
+                <label>Verification Status</label>
+
+                <select name="is_verified">
+                    <option value="0">Not Verified</option>
+                    <option value="1">Verified</option>
+                </select>
+            </div>
+
+        </div>
+
+
+        <!-- FORM BUTTONS -->
+        <div class="form-actions">
+
+            <button type="submit" class="submit-btn">
+                ✓ Add Coupon
+            </button>
+
+            <a href="/coupons" class="cancel-btn">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

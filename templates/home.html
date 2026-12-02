@@ -1,0 +1,357 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | Coupons Hub{% endblock %}
+
+{% block styles %}
+<style>
+
+/* HERO SECTION */
+.hero {
+    background: linear-gradient(135deg, #302064, #7655ed);
+    color: white;
+    padding: 55px 40px;
+    border-radius: 20px;
+    margin-bottom: 35px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.hero p {
+    font-size: 16px;
+    color: #e9e3ff;
+    max-width: 550px;
+    line-height: 1.7;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 25px;
+    background: white;
+    color: #6847e8;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: #eee9ff;
+    transform: translateY(-3px);
+}
+
+/* STATISTICS */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    border: 1px solid #eee9ff;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card h3 {
+    color: #777;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.stat-card h2 {
+    color: #6847e8;
+    font-size: 32px;
+    margin-top: 12px;
+}
+
+/* SECTION HEADINGS */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    color: #302064;
+    font-size: 23px;
+}
+
+/* COUPON GRID */
+.coupon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 40px;
+}
+
+.home-coupon {
+    background: white;
+    padding: 23px;
+    border-radius: 16px;
+    border: 1px solid #eee9ff;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.home-coupon:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(104,71,232,0.12);
+}
+
+.coupon-discount {
+    display: inline-block;
+    background: #eee9ff;
+    color: #6847e8;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.home-coupon h3 {
+    color: #302064;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.coupon-info {
+    color: #777;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.coupon-code {
+    background: #f7f5ff;
+    padding: 10px;
+    border: 1px dashed #b5a4f5;
+    border-radius: 8px;
+    margin: 15px 0;
+    color: #6847e8;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.view-btn {
+    display: block;
+    text-align: center;
+    background: #6847e8;
+    color: white;
+    padding: 11px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.view-btn:hover {
+    background: #4930ad;
+}
+
+/* ACTIVITIES */
+.activity-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.activity-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-item strong {
+    color: #6847e8;
+}
+
+.activity-item p {
+    color: #777;
+    margin-top: 6px;
+    font-size: 14px;
+}
+
+.empty-message {
+    color: #888;
+    padding: 20px;
+    text-align: center;
+    background: #faf9ff;
+    border-radius: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .coupon-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 35px 22px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .stats-grid,
+    .coupon-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 20px;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <h1>Welcome to Coupons Hub! 🎉</h1>
+
+    <p>
+        Discover amazing deals, explore the latest discount coupons,
+        and save more on your favourite shopping brands.
+    </p>
+
+    <a href="/coupons" class="hero-btn">
+        Explore Coupons →
+    </a>
+
+</section>
+
+
+<!-- STATISTICS -->
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <h3>🎟️ Total Coupons</h3>
+        <h2>{{ total_coupons }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>✅ Verified Coupons</h3>
+        <h2>{{ total_verified }}</h2>
+    </div>
+
+</div>
+
+
+<!-- LATEST COUPONS -->
+<div class="section-heading">
+
+    <h2>✨ Latest Coupons</h2>
+
+    <a href="/coupons" class="btn">
+        View All →
+    </a>
+
+</div>
+
+<div class="coupon-grid">
+
+    {% for coupon in latest_coupons %}
+
+    <div class="home-coupon">
+
+        <div class="coupon-discount">
+            {{ coupon["discount"] }}
+        </div>
+
+        <h3>{{ coupon["title"] }}</h3>
+
+        <p class="coupon-info">
+            🏪 {{ coupon["store_name"] }}
+        </p>
+
+        <p class="coupon-info">
+            📂 {{ coupon["category"] }}
+        </p>
+
+        <div class="coupon-code">
+            {{ coupon["coupon_code"] }}
+        </div>
+
+        {% if coupon["is_verified"] %}
+            <p class="coupon-info">✅ Verified Coupon</p>
+        {% else %}
+            <p class="coupon-info">⏳ Not Verified</p>
+        {% endif %}
+
+        <a href="/coupons/{{ coupon['coupon_id'] }}"
+           class="view-btn">
+            View Details →
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-message">
+        No coupons available yet. Add your first coupon!
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- RECENT ACTIVITIES -->
+<div class="section-heading">
+
+    <h2>📋 Recent Activities</h2>
+
+</div>
+
+<div class="activity-card">
+
+    {% for activity in activities %}
+
+    <div class="activity-item">
+
+        <strong>{{ activity["activity_name"] }}</strong>
+
+        <p>{{ activity["description"] }}</p>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-message">
+        No recent activities available.
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

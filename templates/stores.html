@@ -1,0 +1,202 @@
+
+{% extends "base.html" %}
+
+{% block title %}Stores | Coupons Hub{% endblock %}
+
+{% block styles %}
+<style>
+
+/* PAGE HEADER */
+.stores-header {
+    background: linear-gradient(135deg, #302064, #7655ed);
+    padding: 38px;
+    border-radius: 18px;
+    margin-bottom: 35px;
+}
+
+.stores-header h1 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.stores-header p {
+    color: #e9e3ff;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* STORE GRID */
+.store-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+    margin-bottom: 40px;
+}
+
+/* STORE CARD */
+.store-card {
+    background: white;
+    padding: 28px 22px;
+    border-radius: 16px;
+    border: 1px solid #eee9ff;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.store-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(104,71,232,0.13);
+    border-color: #d6caff;
+}
+
+/* STORE ICON */
+.store-icon {
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, #eee9ff, #ddd3ff);
+    color: #6847e8;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 18px;
+}
+
+/* STORE NAME */
+.store-card h2 {
+    color: #302064;
+    font-size: 19px;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+/* STORE BUTTON */
+.store-btn {
+    display: inline-block;
+    background: #6847e8;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.store-btn:hover {
+    background: #4930ad;
+    transform: translateY(-2px);
+}
+
+/* NO STORE */
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 20px;
+    background: white;
+    border: 1px dashed #c9bdf5;
+    border-radius: 15px;
+}
+
+.empty-state h2 {
+    color: #302064;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #888;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .store-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .stores-header {
+        padding: 28px 20px;
+    }
+
+    .stores-header h1 {
+        font-size: 25px;
+    }
+
+    .store-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="stores-header">
+
+    <h1>🏪 Explore Our Stores</h1>
+
+    <p>
+        Discover your favourite shopping stores and explore
+        exciting deals and discount coupons available on Coupons Hub.
+    </p>
+
+</div>
+
+
+<!-- STORE CARDS -->
+<div class="store-grid">
+
+    {% for store in stores %}
+
+    <div class="store-card">
+
+        <div class="store-icon">
+            🛍️
+        </div>
+
+        <h2>{{ store["store_name"] }}</h2>
+
+        {% if store["store_url"] %}
+
+        <a
+            href="{{ store['store_url'] }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="store-btn">
+
+            Visit Store →
+
+        </a>
+
+        {% else %}
+
+        <p>No website available.</p>
+
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <h2>🏪 No Stores Available</h2>
+
+        <p>
+            Stores will appear here when you add coupons.
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

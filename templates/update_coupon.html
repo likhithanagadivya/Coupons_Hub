@@ -1,0 +1,396 @@
+
+{% extends "base.html" %}
+
+{% block title %}Update Coupon | Coupons Hub{% endblock %}
+
+{% block styles %}
+<style>
+
+/* PAGE HEADER */
+.update-header {
+    background: linear-gradient(135deg, #302064, #7655ed);
+    padding: 35px;
+    border-radius: 18px;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.update-header h1 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.update-header p {
+    color: #e9e3ff;
+    font-size: 15px;
+}
+
+/* FORM CONTAINER */
+.update-container {
+    max-width: 850px;
+    margin: 0 auto 40px;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.06);
+    border: 1px solid #eee9ff;
+}
+
+/* SECTION TITLE */
+.form-section-title {
+    color: #302064;
+    font-size: 19px;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee9ff;
+}
+
+/* FORM GRID */
+.update-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: #444;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #ddd5ff;
+    border-radius: 9px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    background: white;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #6847e8;
+    box-shadow: 0 0 0 3px rgba(104,71,232,0.10);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.helper-text {
+    color: #999;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* BUTTONS */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #eee9ff;
+}
+
+.update-btn {
+    background: #6847e8;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.update-btn:hover {
+    background: #4930ad;
+    transform: translateY(-2px);
+}
+
+.cancel-btn {
+    background: #f1eff8;
+    color: #555;
+    padding: 13px 25px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.cancel-btn:hover {
+    background: #e5e1f2;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+
+    .update-header {
+        padding: 27px 20px;
+    }
+
+    .update-header h1 {
+        font-size: 25px;
+    }
+
+    .update-container {
+        padding: 22px 18px;
+    }
+
+    .update-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width {
+        grid-column: auto;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .update-btn,
+    .cancel-btn {
+        text-align: center;
+        width: 100%;
+    }
+
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="update-header">
+
+    <h1>✏️ Update Coupon</h1>
+
+    <p>
+        Edit coupon information and keep your offers up to date.
+    </p>
+
+</div>
+
+
+<!-- UPDATE FORM -->
+<div class="update-container">
+
+    <form
+        action="/coupons/update/{{ coupon['coupon_id'] }}"
+        method="post">
+
+        <h2 class="form-section-title">
+            🎟️ Edit Coupon Information
+        </h2>
+
+        <div class="update-grid">
+
+            <!-- COUPON TITLE -->
+            <div class="form-group">
+
+                <label>Coupon Title *</label>
+
+                <input
+                    type="text"
+                    name="title"
+                    value="{{ coupon['title'] }}"
+                    placeholder="Enter coupon title"
+                    required
+                >
+
+            </div>
+
+
+            <!-- STORE NAME -->
+            <div class="form-group">
+
+                <label>Store Name *</label>
+
+                <input
+                    type="text"
+                    name="store_name"
+                    value="{{ coupon['store_name'] }}"
+                    placeholder="Enter store name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- CATEGORY -->
+            <div class="form-group">
+
+                <label>Category *</label>
+
+                <select name="category" required>
+
+                    {% for category in
+                        ["Fashion", "Electronics", "Food", "Travel", "Beauty", "Shopping"] %}
+
+                    <option
+                        value="{{ category }}"
+                        {% if coupon["category"] == category %}selected{% endif %}>
+
+                        {{ category }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- COUPON CODE -->
+            <div class="form-group">
+
+                <label>Coupon Code *</label>
+
+                <input
+                    type="text"
+                    name="coupon_code"
+                    value="{{ coupon['coupon_code'] }}"
+                    placeholder="Example: SAVE20"
+                    required
+                >
+
+            </div>
+
+
+            <!-- DISCOUNT -->
+            <div class="form-group">
+
+                <label>Discount *</label>
+
+                <input
+                    type="text"
+                    name="discount"
+                    value="{{ coupon['discount'] }}"
+                    placeholder="Example: 20% OFF"
+                    required
+                >
+
+            </div>
+
+
+            <!-- EXPIRY DATE -->
+            <div class="form-group">
+
+                <label>Expiry Date *</label>
+
+                <input
+                    type="date"
+                    name="expiry_date"
+                    value="{{ coupon['expiry_date'] }}"
+                    required
+                >
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+            <div class="form-group full-width">
+
+                <label>Description *</label>
+
+                <textarea
+                    name="description"
+                    rows="4"
+                    placeholder="Enter coupon description"
+                    required>{{ coupon["description"] }}</textarea>
+
+            </div>
+
+
+            <!-- STORE URL -->
+            <div class="form-group full-width">
+
+                <label>Store Website URL *</label>
+
+                <input
+                    type="url"
+                    name="store_url"
+                    value="{{ coupon['store_url'] }}"
+                    placeholder="https://example.com"
+                    required
+                >
+
+            </div>
+
+
+            <!-- VERIFICATION STATUS -->
+            <div class="form-group">
+
+                <label>Verification Status</label>
+
+                <select name="is_verified">
+
+                    <option
+                        value="0"
+                        {% if coupon["is_verified"] == 0 %}selected{% endif %}>
+
+                        Not Verified
+
+                    </option>
+
+                    <option
+                        value="1"
+                        {% if coupon["is_verified"] == 1 %}selected{% endif %}>
+
+                        Verified
+
+                    </option>
+
+                </select>
+
+                <span class="helper-text">
+                    Select whether this coupon has been verified.
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTION BUTTONS -->
+        <div class="form-actions">
+
+            <button type="submit" class="update-btn">
+                ✓ Save Changes
+            </button>
+
+            <a href="/coupons" class="cancel-btn">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,457 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | Coupons Hub{% endblock %}
+
+{% block styles %}
+<style>
+
+/* DASHBOARD HEADER */
+.admin-header {
+    background: linear-gradient(135deg, #302064, #7655ed);
+    padding: 38px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+}
+
+.admin-header h1 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.admin-header p {
+    color: #e9e3ff;
+    font-size: 15px;
+}
+
+/* STATISTICS */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #eee9ff;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(104,71,232,0.10);
+}
+
+.stat-card h3 {
+    color: #777;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 14px;
+}
+
+.stat-card h2 {
+    color: #6847e8;
+    font-size: 32px;
+}
+
+.stat-card.verified-card h2 {
+    color: #16834b;
+}
+
+.stat-card.expired-card h2 {
+    color: #d97706;
+}
+
+/* TABLE HEADER */
+.table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.table-heading h2 {
+    color: #302064;
+    font-size: 23px;
+}
+
+.add-btn {
+    background: #6847e8;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    background: #4930ad;
+}
+
+/* TABLE CONTAINER */
+.table-container {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border: 1px solid #eee9ff;
+    overflow-x: auto;
+    margin-bottom: 40px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.admin-table thead {
+    background: #f5f2ff;
+}
+
+.admin-table th {
+    color: #4930ad;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    padding: 16px 13px;
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 16px 13px;
+    border-bottom: 1px solid #eee;
+    color: #555;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.admin-table tbody tr:hover {
+    background: #faf9ff;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* STATUS BADGES */
+.verified {
+    display: inline-block;
+    background: #e6f8ee;
+    color: #16834b;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.unverified {
+    display: inline-block;
+    background: #fff3df;
+    color: #b87916;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ACTION BUTTONS */
+.action-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.action-group form {
+    margin: 0;
+}
+
+.action-btn {
+    display: inline-block;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.verify-btn {
+    background: #e6f8ee;
+    color: #16834b;
+}
+
+.verify-btn:hover {
+    background: #c9efd9;
+}
+
+.edit-btn {
+    background: #eee9ff;
+    color: #6847e8;
+}
+
+.edit-btn:hover {
+    background: #ded5ff;
+}
+
+.delete-btn {
+    background: #fff0f0;
+    color: #d33;
+}
+
+.delete-btn:hover {
+    background: #ffe0e0;
+}
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 35px;
+    color: #888;
+}
+
+.empty-state h3 {
+    color: #302064;
+    margin-bottom: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-header {
+        padding: 28px 20px;
+    }
+
+    .admin-header h1 {
+        font-size: 25px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .table-container {
+        padding: 12px;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- DASHBOARD HEADER -->
+<div class="admin-header">
+
+    <h1>⚙️ Admin Dashboard</h1>
+
+    <p>
+        Manage your coupons, verify offers,
+        and monitor coupon activity from one place.
+    </p>
+
+</div>
+
+
+<!-- STATISTICS -->
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <h3>🎟️ Total Coupons</h3>
+
+        <h2>{{ total_coupons }}</h2>
+
+    </div>
+
+
+    <div class="stat-card verified-card">
+
+        <h3>✅ Verified Coupons</h3>
+
+        <h2>{{ verified_coupons }}</h2>
+
+    </div>
+
+
+    <div class="stat-card expired-card">
+
+        <h3>⏳ Expired Coupons</h3>
+
+        <h2>{{ expired_coupons }}</h2>
+
+    </div>
+
+</div>
+
+
+<!-- COUPON MANAGEMENT -->
+<div class="table-heading">
+
+    <h2>📋 Manage Coupons</h2>
+
+    <a href="/coupons/add" class="add-btn">
+        + Add New Coupon
+    </a>
+
+</div>
+
+
+<!-- COUPON TABLE -->
+<div class="table-container">
+
+    <table class="admin-table">
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Coupon Title</th>
+                <th>Store</th>
+                <th>Discount</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for coupon in coupons %}
+
+            <tr>
+
+                <td>{{ coupon["coupon_id"] }}</td>
+
+                <td>
+                    <strong>{{ coupon["title"] }}</strong>
+                </td>
+
+                <td>{{ coupon["store_name"] }}</td>
+
+                <td>
+                    <strong>{{ coupon["discount"] }}</strong>
+                </td>
+
+                <td>
+
+                    {% if coupon["is_verified"] == 1 %}
+
+                        <span class="verified">
+                            ✓ Verified
+                        </span>
+
+                    {% else %}
+
+                        <span class="unverified">
+                            ⏳ Pending
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+
+                <!-- ACTIONS -->
+                <td>
+
+                    <div class="action-group">
+
+                        {% if coupon["is_verified"] == 0 %}
+
+                        <form
+                            action="/coupons/verify/{{ coupon['coupon_id'] }}"
+                            method="post">
+
+                            <button type="submit"
+                                    class="action-btn verify-btn">
+                                Verify
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+
+                        <a
+                            href="/coupons/update/{{ coupon['coupon_id'] }}"
+                            class="action-btn edit-btn">
+
+                            Edit
+
+                        </a>
+
+
+                        <form
+                            action="/coupons/delete/{{ coupon['coupon_id'] }}"
+                            method="post"
+                            onsubmit="return confirm('Are you sure you want to delete this coupon?')">
+
+                            <button type="submit"
+                                    class="action-btn delete-btn">
+
+                                Delete
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+
+            {% else %}
+
+            <tr>
+
+                <td colspan="6">
+
+                    <div class="empty-state">
+
+                        <h3>😕 No Coupons Available</h3>
+
+                        <p>Add your first coupon to manage it here.</p>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,338 @@
+
+{% extends "base.html" %}
+
+{% block title %}Coupons | Coupons Hub{% endblock %}
+
+{% block styles %}
+<style>
+
+/* PAGE HEADER */
+.coupons-header {
+    background: linear-gradient(135deg, #302064, #7655ed);
+    padding: 38px;
+    border-radius: 18px;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.coupons-header h1 {
+    color: white;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.coupons-header p {
+    color: #e9e3ff;
+    font-size: 15px;
+}
+
+/* SEARCH SECTION */
+.search-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    flex: 1;
+    max-width: 600px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 16px;
+    border: 1px solid #ddd5ff;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-form input:focus {
+    border-color: #6847e8;
+    box-shadow: 0 0 0 3px rgba(104,71,232,0.1);
+}
+
+.search-btn {
+    background: #6847e8;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.search-btn:hover {
+    background: #4930ad;
+}
+
+.add-coupon-btn {
+    background: #302064;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.add-coupon-btn:hover {
+    background: #6847e8;
+    transform: translateY(-2px);
+}
+
+/* COUPON GRID */
+.coupon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 20px;
+}
+
+.coupon-item {
+    background: white;
+    border: 1px solid #eee9ff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.coupon-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(104,71,232,0.12);
+}
+
+.discount-label {
+    display: inline-block;
+    background: #eee9ff;
+    color: #6847e8;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.coupon-item h3 {
+    color: #302064;
+    font-size: 19px;
+    margin-bottom: 15px;
+    min-height: 45px;
+}
+
+.coupon-detail {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.coupon-detail strong {
+    color: #444;
+}
+
+.coupon-status {
+    margin: 17px 0;
+}
+
+.verified {
+    background: #e6f8ee;
+    color: #16834b;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.unverified {
+    background: #fff3df;
+    color: #b87916;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.view-coupon-btn {
+    display: block;
+    background: #6847e8;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 18px;
+    transition: 0.3s;
+}
+
+.view-coupon-btn:hover {
+    background: #4930ad;
+}
+
+/* EMPTY STATE */
+.empty-state {
+    grid-column: 1 / -1;
+    background: white;
+    text-align: center;
+    padding: 45px 20px;
+    border-radius: 15px;
+    border: 1px dashed #c9bdf5;
+}
+
+.empty-state h3 {
+    color: #302064;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #888;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .coupon-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .coupons-header {
+        padding: 28px 20px;
+    }
+
+    .coupons-header h1 {
+        font-size: 26px;
+    }
+
+    .coupon-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-form {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .search-container {
+        align-items: stretch;
+    }
+
+    .add-coupon-btn {
+        text-align: center;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="coupons-header">
+
+    <h1>Explore All Coupons 🎟️</h1>
+
+    <p>
+        Find the best offers, discover exciting discounts,
+        and save money on your favourite brands.
+    </p>
+
+</div>
+
+
+<!-- SEARCH AND ADD COUPON -->
+<div class="search-container">
+
+    <form action="/coupons" method="get" class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="🔍 Search by coupon title or store..."
+            value="{{ search }}"
+        >
+
+        <button class="search-btn" type="submit">
+            Search
+        </button>
+
+    </form>
+
+    <a href="/coupons/add" class="add-coupon-btn">
+        + Add New Coupon
+    </a>
+
+</div>
+
+
+<!-- COUPON LIST -->
+<div class="coupon-grid">
+
+    {% for coupon in coupons %}
+
+    <div class="coupon-item">
+
+        <div class="discount-label">
+            🏷️ {{ coupon["discount"] }}
+        </div>
+
+        <h3>{{ coupon["title"] }}</h3>
+
+        <p class="coupon-detail">
+            🏪 <strong>Store:</strong> {{ coupon["store_name"] }}
+        </p>
+
+        <p class="coupon-detail">
+            📂 <strong>Category:</strong> {{ coupon["category"] }}
+        </p>
+
+        <div class="coupon-status">
+
+            {% if coupon["is_verified"] == 1 %}
+
+                <span class="verified">
+                    ✓ Verified Coupon
+                </span>
+
+            {% else %}
+
+                <span class="unverified">
+                    ⏳ Not Verified
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <a href="/coupons/{{ coupon['coupon_id'] }}"
+           class="view-coupon-btn">
+            View Details →
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <h3>😕 No Coupons Found</h3>
+
+        <p>
+            Try another search term or add a new coupon.
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
